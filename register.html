@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro - UOratoria</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+</head>
+<body class="register-page">
+    <!-- Header Fijo -->
+    <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="./imagenes/logo.jpeg" alt="UOratoria Logo" class="logo-img">
+                <span class="logo-text">UOratoria<span class="logo-accent"></span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#logros"></a>
+                <a href="index.html#logros">¿Qué lograrás?</a>
+                <a href="index.html#info">¿Qué es UOratoria?</a>
+                <a href="index.html#beneficios">Beneficios</a>
+                <a href="index.html#clases">Las clases incluyen</a>
+                <a href="index.html#para-ti">Para ti si...</a>
+                <a href="index.html#bootcamps">Bootcamps</a>
+                <a href="index.html#contacto" class="btn-nav">Contacto</a>
+            </nav>
+            <button class="menu-toggle">☰</button>
+        </div>
+    </header>
+
+    <!-- Hero Section (same as homepage) -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <img src="./imagenes/logo2.jpeg" alt="UOratoria" class="logo-background">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">UOratoria</h1>
+            <p class="hero-subtitle">Habla con seguridad. Convence con autoridad. Impacta con tu presencia.</p>
+            <p class="hero-description">Transforma tu comunicación en tu mayor fortaleza.</p>
+            <a href="register.html" class="btn-primary">Registrarme</a>
+        </div>
+    </section>
+
+    <!-- Registro & Video Section -->
+    <section class="section section-with-bg" id="registro">
+        <div class="section-bg-image" style="background-image: url('./imagenes/WhatsApp Image 2026-02-14 at 1.29.48 PM.jpeg');"></div>
+        <div class="section-overlay"></div>
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Accede al video exclusivo</h2>
+            <p class="section-description" data-aos="fade-up" data-aos-delay="100">
+                El video ya está visible para que te dé curiosidad, pero aparecerá borroso y con candado hasta que completes tu registro. ¡Anímate a registrarte para desbloquearlo!
+            </p>
+            <div class="registro-content">
+                <form id="registroForm" class="lead-form" data-aos="fade-up" data-aos-delay="200">
+                    <div class="form-group">
+                        <input type="text" id="nombre" placeholder="Tu nombre completo" required pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ ]+">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Tu correo electrónico" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="telefono" placeholder="Tu teléfono (8 dígitos)" required pattern="\d{8}">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipo_cliente">Tipo de cliente</label>
+                        <select id="tipo_cliente" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="empresario">Empresario</option>
+                            <option value="individual">Individual</option>
+                            <option value="concursante">Concursante a la nacional de oratoria</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary btn-submit" id="registroSubmitTop">Registrar</button>
+                </form>
+
+                <div id="videoContainer" class="video-container locked" style="display:block;">
+                    <div class="video-lock">🔒</div>
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video UOratoria" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+
+                <!-- Modal para agendar -->
+                <div id="scheduleModal" class="modal" style="display:none;">
+                    <div class="modal-content">
+                        <span class="close-modal">&times;</span>
+                        <h3>Agendar Clase</h3>
+                        <div class="form-group">
+                            <label for="modalDia">Día preferido</label>
+                            <input type="date" id="modalDia">
+                        </div>
+                        <div class="form-group">
+                            <label for="modalHora">Hora preferida</label>
+                            <input type="time" id="modalHora">
+                        </div>
+                        <button id="confirmSchedule" class="btn-primary">Confirmar y enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Indicador para scroll al final -->
+    <div id="scrollIndicator" class="scroll-indicator" style="display:none;">
+        <p>¡Elige tu próxima acción abajo!</p>
+        <button class="btn-secondary" onclick="scrollToActions()">↓ Ir a acciones</button>
+    </div>
+
+    <!-- include sections from home for consistency -->
+    <section id="clases" class="section section-dark section-with-bg">
+        <div class="section-bg-image" style="background-image: url('./imagenes/WhatsApp Image 2026-02-14 at 1.29.48 PM (1).jpeg');"></div>
+        <div class="section-overlay"></div>
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">¿Qué incluyen las clases?</h2>
+            <div class="features-container">
+                <div class="feature" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="feature-number">1</div>
+                    <h3>Adaptabilidad</h3>
+                    <p>Nuestras clases se adaptan a tu nivel, intereses y metas.</p>
+                </div>
+                <div class="feature" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="feature-number">2</div>
+                    <h3>Técnicas Fundamentales</h3>
+                    <p>Mejorarás tu persuasión y comunicación efectiva.</p>
+                </div>
+                <div class="feature" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="feature-number">3</div>
+                    <h3>Práctica Intensiva</h3>
+                    <p>Practicas en entornos seguros y progresivos.</p>
+                </div>
+                <div class="feature" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="feature-number">4</div>
+                    <h3>Feedback Personalizado</h3>
+                    <p>Recibes retroalimentación específica para mejorar.</p>
+                </div>
+                <div class="feature" data-aos="zoom-in" data-aos-delay="500">
+                    <div class="feature-number">5</div>
+                    <h3>Autoconocimiento y superación</h3>
+                    <p>Identificaremos y eliminaremos tus debilidades, muletillas y falencias al comunicar.</p>
+                </div>
+                <div class="feature" data-aos="zoom-in" data-aos-delay="600">
+                    <div class="feature-number">6</div>
+                    <h3>Aprenderás de los mejores</h3>
+                    <p>Tendrás mentoría de oradores experimentados y egresados de la Academia Nacional de Oratoria.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="para-ti" class="section section-with-bg">
+        <div class="section-bg-image" style="background-image: url('./imagenes/WhatsApp Image 2026-02-14 at 1.29.49 PM.jpeg');"></div>
+        <div class="section-overlay"></div>
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Estas clases son para ti si...</h2>
+            <ul class="checklist">
+                <li data-aos="fade-right" data-aos-delay="100">Quieres hablar en público sin nerviosismo.</li>
+                <li data-aos="fade-right" data-aos-delay="200">Necesitas convencer en presentaciones profesionales.</li>
+                <li data-aos="fade-right" data-aos-delay="300">Deseas mejorar tu presencia y carisma.</li>
+                <li data-aos="fade-right" data-aos-delay="400">Buscas obtener mejores resultados en entrevistas.</li>
+                <li data-aos="fade-right" data-aos-delay="500">Quieres ser el centro de atención en reuniones.</li>
+                <li data-aos="fade-right" data-aos-delay="600">Necesitas comunicar tus ideas con impacto.</li>
+                <li data-aos="fade-right" data-aos-delay="700">Deseas desarrollar liderazgo real.</li>
+                <li data-aos="fade-right" data-aos-delay="800">Estás listo para transformar tu comunicación.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- accion final --><section class="section section-with-bg" id="accionesFinales">
+        <div class="container">
+            <p class="section-description" data-aos="fade-up" data-aos-delay="100">
+                Después de registrarte puedes elegir una de estas acciones:
+            </p>
+            <div class="final-buttons" data-aos="fade-up" data-aos-delay="150">
+                <button class="btn-primary action-btn disabled" id="btnFinalInfo">Quiero más información</button>
+                <button class="btn-primary action-btn disabled" id="btnFinalAgendar">Estoy listo, quiero agendar una clase</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 UOratoria - Universidad de la Oratoria. Todos los derechos reservados.</p>
+            <p class="footer-text">Transformando vidas a través de la comunicación efectiva</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp float button -->
+    <a href="https://wa.me/50764133253?text=Hola,%20quisiera%20conocer%20más%20sobre%20UOratoria." class="whatsapp-float">
+        <span>💬</span>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
